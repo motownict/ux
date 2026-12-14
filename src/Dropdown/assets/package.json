@@ -1,0 +1,34 @@
+{
+    "name": "@motownict/ux-dropdown",
+    "description": "A themeable dropdown that enhances a native select, as a Stimulus controller for Symfony UX.",
+    "private": true,
+    "license": "UNLICENSED",
+    "version": "0.1.0",
+    "keywords": [
+        "symfony-ux"
+    ],
+    "type": "module",
+    "files": [
+        "dist"
+    ],
+    "main": "dist/controller.js",
+    "symfony": {
+        "controllers": {
+            "dropdown": {
+                "main": "dist/controller.js",
+                "webpackMode": "eager",
+                "fetch": "eager",
+                "enabled": true,
+                "autoimport": {
+                    "@motownict/ux-dropdown/dist/style.css": true
+                }
+            }
+        },
+        "importmap": {
+            "@hotwired/stimulus": "^3.0.0"
+        }
+    },
+    "peerDependencies": {
+        "@hotwired/stimulus": "^3.0.0"
+    }
+}

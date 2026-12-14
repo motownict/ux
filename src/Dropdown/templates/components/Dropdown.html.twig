@@ -1,0 +1,14 @@
+{#
+    Without JavaScript this is a plain working select. The select itself is the controller element:
+    stimulus_controller() derives "motownict--ux-dropdown--dropdown" from the package and controller names.
+#}
+{% if label is not null %}<label><span>{{ label }}</span> {% endif %}
+<select name="{{ name }}"{{ attributes.defaults(stimulus_controller('@motownict/ux-dropdown/dropdown')) }}>
+    {%- if placeholder is not null %}
+    <option value=""{% if value is null %} selected{% endif %}>{{ placeholder }}</option>
+    {%- endif %}
+    {%- for choice, text in choices %}
+    <option value="{{ choice }}"{% if this.isSelected(choice) %} selected{% endif %}>{{ text }}</option>
+    {%- endfor %}
+</select>
+{%- if label is not null %}</label>{% endif %}

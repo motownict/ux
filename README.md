@@ -1,0 +1,120 @@
+# Motown ICT UX
+
+Form and interface controls for Symfony applications, built the way [Symfony UX](https://ux.symfony.com) is: one
+source repository, and inside it one small Symfony bundle per control. Each bundle ships a hand-written Stimulus
+controller, its stylesheet and, where it helps, a Twig component, and is installed under its own Composer name.
+Applications need no Node build step to use any of them.
+
+## Contents
+
+- [Packages](#packages)
+- [Install](#install)
+- [How a package is laid out](#how-a-package-is-laid-out)
+- [Development](#development)
+- [Requirements](#requirements)
+- [Licence](#licence)
+
+## Packages
+
+| Package | Composer name | Folder | What it is |
+|---|---|---|---|
+| Dropdown | `motownict/ux-dropdown` | [`src/Dropdown`](src/Dropdown/README.md) | A themeable dropdown that enhances a native `<select>` |
+
+## Install
+
+Install the package you need, never this repository: the root `composer.json` is a development manifest and is not
+installable. Each package's README has its own install steps, for example
+[Dropdown: Install](src/Dropdown/README.md#install).
+
+Packages are private. An application reaches one through that package's own Git repository, declared under
+`repositories` in the application's `composer.json`.
+
+A package has to be installed under its own name. Symfony Flex looks for `vendor/<package>/assets/package.json` to
+fill `assets/controllers.json`, and StimulusBundle asks Composer where `<package>` is installed; neither finds a
+package that another one merely `replace`s. That is why the root manifest has no `replace` section.
+
+## How a package is laid out
+
+Every control lives in `src/<Name>/` and is a complete Symfony bundle:
+
+```text
+src/<Name>/
+├── assets/
+│   ├── package.json        # "symfony" key: the controllers and importmap entries Flex registers
+│   ├── dist/               # what the browser loads, written by hand: controller.js, style.css
+│   └── test/unit/          # Vitest tests of the controller
+├── config/                 # service definitions, explicit, ids prefixed with the bundle alias
+├── docs/index.md           # documentation entry point
+├── src/                    # PHP, namespace Motownict\UX\<Name>
+│   └── MotownictUX<Name>Bundle.php
+├── templates/components/   # Twig component templates
+├── tests/                  # PHPUnit, with small kernels in tests/Kernel/
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── README.md
+├── composer.json           # motownict/ux-<name>, type symfony-bundle, keyword symfony-ux
+├── phpstan.dist.neon
+└── phpunit.dist.xml
+```
+
+Names follow from the folder name. For `src/Dropdown`: namespace `Motownict\UX\Dropdown`, bundle class
+`MotownictUXDropdownBundle`, bundle alias `motownict_ux_dropdown`, Composer name `motownict/ux-dropdown`, npm name
+`@motownict/ux-dropdown` and Stimulus identifier `motownict--ux-dropdown--dropdown`.
+
+The bundle class is spelled with `UX` in capitals because Symfony Flex derives the class it enables in
+`config/bundles.php` from the namespace: for `Motownict\UX\Dropdown` it looks for `MotownictUXDropdownBundle`.
+
+## Development
+
+Install the tools once, from the repository root:
+
+```console
+composer install
+npm install
+```
+
+Node is used here only to run the JavaScript tests. Nothing is compiled: `assets/dist/` is edited directly.
+
+One command is the gate. It must be green before any change is handed over:
+
+```console
+composer check
+```
+
+It runs, in order:
+
+| Script | What it does |
+|---|---|
+| `composer cs:check` | PHP CS Fixer in dry-run (`@Symfony`, `@Symfony:risky`, strict types). `composer cs:fix` applies the fixes. |
+| `composer phpstan` | PHPStan at level max, per package |
+| `composer test` | PHPUnit, per package |
+| `composer test:js` | Vitest with jsdom, a real Stimulus application per test |
+
+Tests come first: a change starts with a failing test.
+
+To add a control, copy the shape of `src/Dropdown`, add its namespace to `autoload-dev` and its configuration files
+to the `phpstan` and `test` scripts in the root `composer.json`, and add its row to [Packages](#packages).
+
+### Publishing a package
+
+Each package is mirrored to its own repository, `motownict/ux-<name>`, which is what applications install. After a
+change is on `main`:
+
+```console
+bin/split.sh            # every package
+bin/split.sh Dropdown   # one package
+```
+
+The package repositories are written by this script only; changes are made here.
+
+## Requirements
+
+- PHP **8.4** or newer
+- Symfony **7.4**
+- `symfony/stimulus-bundle` **3.x**
+- Node **20** or newer, for development only
+
+## Licence
+
+Proprietary: all rights reserved by Motown ICT; see [LICENSE](LICENSE).
