@@ -1,0 +1,33 @@
+{
+    "name": "@motownict/ux-datepicker",
+    "description": "A themeable date picker that enhances a native date input, as a Stimulus controller for Symfony UX.",
+    "license": "AGPL-3.0-or-later",
+    "version": "0.1.0",
+    "keywords": [
+        "symfony-ux"
+    ],
+    "type": "module",
+    "files": [
+        "dist"
+    ],
+    "main": "dist/controller.js",
+    "symfony": {
+        "controllers": {
+            "datepicker": {
+                "main": "dist/controller.js",
+                "webpackMode": "eager",
+                "fetch": "eager",
+                "enabled": true,
+                "autoimport": {
+                    "@motownict/ux-datepicker/dist/style.css": true
+                }
+            }
+        },
+        "importmap": {
+            "@hotwired/stimulus": "^3.0.0"
+        }
+    },
+    "peerDependencies": {
+        "@hotwired/stimulus": "^3.0.0"
+    }
+}

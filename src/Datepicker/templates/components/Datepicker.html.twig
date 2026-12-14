@@ -1,0 +1,12 @@
+{#
+    Without JavaScript this is a plain working date input. The input itself is the controller element:
+    stimulus_controller() derives "motownict--ux-datepicker--datepicker" from the package and controller names
+    and renders each option as a Stimulus value attribute. A limit that is a date is also the native attribute.
+#}
+{% if label is not null %}<label><span>{{ label }}</span> {% endif %}
+<input type="date" name="{{ name }}"
+    {%- if value is not null %} value="{{ value }}"{% endif %}
+    {%- if this.isDate(min) %} min="{{ min }}"{% endif %}
+    {%- if this.isDate(max) %} max="{{ max }}"{% endif %}
+    {{- attributes.defaults(stimulus_controller('@motownict/ux-datepicker/datepicker', this.controllerValues)) }}>
+{%- if label is not null %}</label>{% endif %}

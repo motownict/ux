@@ -18,6 +18,7 @@ Applications need no Node build step to use any of them.
 
 | Package | Composer name | Folder | What it is |
 |---|---|---|---|
+| Datepicker | `motownict/ux-datepicker` | [`src/Datepicker`](src/Datepicker/README.md) | A themeable date picker that enhances a native `<input type="date">` |
 | Dropdown | `motownict/ux-dropdown` | [`src/Dropdown`](src/Dropdown/README.md) | A themeable dropdown that enhances a native `<select>` |
 
 ## Install

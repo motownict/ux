@@ -1,0 +1,258 @@
+/*
+ * Hand-written stylesheet, loaded through the controller's "autoimport" in assets/package.json.
+ *
+ * Brand-neutral: a site themes the control by setting these custom properties on :root or any ancestor.
+ *   --ux-bg --ux-fg --ux-dim --ux-line --ux-hover --ux-accent --ux-on-accent --ux-radius --ux-radius-pop --ux-h
+ *   --ux-shadow
+ */
+.ux-datepicker {
+    --_bg: var(--ux-bg, #fff);
+    --_fg: var(--ux-fg, #1a1a1a);
+    --_dim: var(--ux-dim, #6b6b6b);
+    --_line: var(--ux-line, #c9c9c9);
+    --_hover: var(--ux-hover, #f3f3f3);
+    --_accent: var(--ux-accent, #1a1a1a);
+    --_on-accent: var(--ux-on-accent, #fff);
+    --_radius: var(--ux-radius, 8px);
+    --_radius-pop: var(--ux-radius-pop, 12px);
+    --_h: var(--ux-h, 46px);
+    --_shadow: var(--ux-shadow, 0 22px 44px -26px rgba(0, 0, 0, .45));
+
+    position: relative;
+}
+
+.ux-datepicker__button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    height: var(--_h);
+    padding: 0 13px;
+    border: 1px solid var(--_line);
+    border-radius: var(--_radius);
+    background: var(--_bg);
+    color: var(--_fg);
+    font: inherit;
+    font-weight: 400;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.ux-datepicker__button:hover {
+    border-color: var(--_fg);
+}
+
+.ux-datepicker__button:focus-visible,
+.ux-datepicker--open > .ux-datepicker__button {
+    outline: 0;
+    border-color: var(--_accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--_accent) 16%, transparent);
+}
+
+.ux-datepicker__button:disabled {
+    border-color: var(--_line);
+    color: var(--_dim);
+    cursor: not-allowed;
+    opacity: .6;
+}
+
+.ux-datepicker__value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ux-datepicker__value--empty {
+    color: var(--_dim);
+}
+
+.ux-datepicker__icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--_dim);
+}
+
+.ux-datepicker__popover {
+    position: absolute;
+    z-index: 60;
+    left: 0;
+    top: calc(100% + 6px);
+    box-sizing: border-box;
+    width: 300px;
+    min-width: 100%;
+    padding: 12px;
+    border: 1px solid color-mix(in srgb, var(--_line) 60%, transparent);
+    border-radius: var(--_radius-pop);
+    background: var(--_bg);
+    color: var(--_fg);
+    box-shadow: var(--_shadow);
+    font-weight: 400;
+    text-align: left;
+    cursor: default;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity .22s, transform .22s, visibility 0s .22s;
+}
+
+.ux-datepicker--open > .ux-datepicker__popover {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .22s, transform .22s;
+}
+
+.ux-datepicker--up > .ux-datepicker__popover {
+    top: auto;
+    bottom: calc(100% + 6px);
+}
+
+.ux-datepicker__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.ux-datepicker__title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.ux-datepicker__nav {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--_fg);
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.ux-datepicker__nav:hover,
+.ux-datepicker__nav:focus-visible {
+    outline: 0;
+    background: var(--_hover);
+}
+
+.ux-datepicker__nav:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--_accent);
+}
+
+.ux-datepicker__nav:disabled {
+    background: none;
+    cursor: default;
+    opacity: .3;
+}
+
+.ux-datepicker__nav::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-left: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateX(2px) rotate(45deg);
+}
+
+.ux-datepicker__nav--next::before {
+    transform: translateX(-2px) rotate(-135deg);
+}
+
+.ux-datepicker__weekdays,
+.ux-datepicker__week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+}
+
+.ux-datepicker__week + .ux-datepicker__week {
+    margin-top: 2px;
+}
+
+.ux-datepicker__weekday {
+    padding: 4px 0 6px;
+    color: var(--_dim);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ux-datepicker__days--swap {
+    animation: ux-datepicker-swap .25s;
+}
+
+@keyframes ux-datepicker-swap {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+.ux-datepicker__day {
+    display: block;
+    width: 100%;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--_fg);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+}
+
+.ux-datepicker__day:hover,
+.ux-datepicker__day:focus-visible {
+    outline: 0;
+    background: var(--_hover);
+}
+
+.ux-datepicker__day:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--_accent);
+}
+
+.ux-datepicker__day:disabled {
+    background: none;
+    color: color-mix(in srgb, var(--_fg) 28%, transparent);
+    cursor: default;
+}
+
+.ux-datepicker__day--today {
+    box-shadow: inset 0 0 0 1px var(--_line);
+}
+
+.ux-datepicker__cell[aria-selected="true"] > .ux-datepicker__day {
+    background: var(--_accent);
+    color: var(--_on-accent);
+    font-weight: 600;
+}
+
+.ux-datepicker__cell[aria-selected="true"] > .ux-datepicker__day:focus-visible {
+    box-shadow: 0 0 0 2px var(--_bg), 0 0 0 3px var(--_accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ux-datepicker__button,
+    .ux-datepicker__popover,
+    .ux-datepicker--open > .ux-datepicker__popover,
+    .ux-datepicker__nav,
+    .ux-datepicker__day {
+        transition: none;
+    }
+
+    .ux-datepicker__days--swap {
+        animation: none;
+    }
+}
