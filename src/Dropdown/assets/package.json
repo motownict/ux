@@ -1,8 +1,7 @@
 {
     "name": "@motownict/ux-dropdown",
     "description": "A themeable dropdown that enhances a native select, as a Stimulus controller for Symfony UX.",
-    "private": true,
-    "license": "UNLICENSED",
+    "license": "AGPL-3.0-or-later",
     "version": "0.1.0",
     "keywords": [
         "symfony-ux"

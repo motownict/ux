@@ -26,8 +26,8 @@ Install the package you need, never this repository: the root `composer.json` is
 installable. Each package's README has its own install steps, for example
 [Dropdown: Install](src/Dropdown/README.md#install).
 
-Packages are private. An application reaches one through that package's own Git repository, declared under
-`repositories` in the application's `composer.json`.
+Each package is published under its own Composer name, `motownict/ux-<name>`, from that package's own Git
+repository.
 
 A package has to be installed under its own name. Symfony Flex looks for `vendor/<package>/assets/package.json` to
 fill `assets/controllers.json`, and StimulusBundle asks Composer where `<package>` is installed; neither finds a
@@ -117,4 +117,4 @@ The package repositories are written by this script only; changes are made here.
 
 ## Licence
 
-Proprietary: all rights reserved by Motown ICT; see [LICENSE](LICENSE).
+AGPL-3.0-or-later, copyright Motown ICT; see [LICENSE](LICENSE).

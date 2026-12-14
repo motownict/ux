@@ -2,7 +2,7 @@
     "name": "@motownict/ux",
     "description": "Development manifest of the Motown ICT UX monorepo: runs the JavaScript tests of every package.",
     "private": true,
-    "license": "UNLICENSED",
+    "license": "AGPL-3.0-or-later",
     "type": "module",
     "scripts": {
         "test": "vitest run"

@@ -2,7 +2,7 @@
     "name": "motownict/ux",
     "description": "Development manifest of the Motown ICT UX monorepo. Not installable: each control under src/ is its own package.",
     "type": "project",
-    "license": "proprietary",
+    "license": "AGPL-3.0-or-later",
     "require": {
         "php": ">=8.4"
     },

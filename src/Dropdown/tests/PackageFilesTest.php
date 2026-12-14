@@ -48,7 +48,8 @@ final class PackageFilesTest extends TestCase
         self::assertSame('motownict/ux-dropdown', $composer['name']);
         self::assertSame('symfony-bundle', $composer['type']);
         self::assertContains('symfony-ux', $this->section($composer, 'keywords'));
-        self::assertSame('proprietary', $composer['license']);
+        self::assertSame('AGPL-3.0-or-later', $composer['license']);
+        self::assertStringContainsString('GNU AFFERO GENERAL PUBLIC LICENSE', (string) file_get_contents($this->path('LICENSE')));
         self::assertArrayNotHasKey('replace', $composer);
         self::assertSame(['Motownict\\UX\\Dropdown\\' => 'src/'], $this->section($composer, 'autoload', 'psr-4'));
     }

@@ -30,17 +30,6 @@ list on top of it, so the page works without JavaScript and looks the same every
 
 ## Install
 
-The package is private. Declare its Git repository in the application, then require it:
-
-```json
-// composer.json
-{
-    "repositories": [
-        {"type": "vcs", "url": "git@github.com:motownict/ux-dropdown.git"}
-    ]
-}
-```
-
 ```console
 composer require motownict/ux-dropdown
 ```
@@ -213,4 +202,4 @@ Built and maintained by Motown ICT.
 
 ## Licence
 
-Proprietary: all rights reserved by Motown ICT; see [LICENSE](LICENSE).
+AGPL-3.0-or-later, copyright Motown ICT; see [LICENSE](LICENSE).
