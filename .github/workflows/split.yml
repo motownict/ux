@@ -28,6 +28,7 @@ jobs:
               env:
                   SPLIT_KEY_UX_DROPDOWN: ${{ secrets.SPLIT_KEY_UX_DROPDOWN }}
                   SPLIT_KEY_UX_DATEPICKER: ${{ secrets.SPLIT_KEY_UX_DATEPICKER }}
+                  SPLIT_KEY_UX_STEPPER: ${{ secrets.SPLIT_KEY_UX_STEPPER }}
                   REF_TYPE: ${{ github.ref_type }}
                   REF_NAME: ${{ github.ref_name }}
               run: |

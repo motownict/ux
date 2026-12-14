@@ -1,0 +1,16 @@
+{#
+    Without JavaScript this is a plain working number input. The input itself is the controller element:
+    stimulus_controller() derives "motownict--ux-stepper--stepper" from the package and controller names.
+    The label points at the input with "for" instead of wrapping it: the controller puts its buttons beside the
+    input, and inside a label their names would become part of the input's accessible name. The span keeps the
+    input and its buttons on one line wherever the component is placed.
+#}
+{%- set input_id = this.inputId -%}
+{% if label is not null %}<label for="{{ input_id }}">{{ label }}</label> {% endif %}
+<span class="ux-stepper"><input type="number" name="{{ name }}"
+    {%- if input_id is not null %} id="{{ input_id }}"{% endif %}
+    {%- if value is not null %} value="{{ value }}"{% endif %}
+    {%- if min is not null %} min="{{ min }}"{% endif %}
+    {%- if max is not null %} max="{{ max }}"{% endif %}
+    {%- if step is not null %} step="{{ step }}"{% endif %}
+    {{- attributes.defaults({inputmode: 'numeric'}).defaults(stimulus_controller('@motownict/ux-stepper/stepper', this.controllerValues)) }}></span>

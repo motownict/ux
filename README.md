@@ -20,6 +20,7 @@ Applications need no Node build step to use any of them.
 |---|---|---|---|
 | Datepicker | `motownict/ux-datepicker` | [`src/Datepicker`](src/Datepicker/README.md) | A themeable date picker that enhances a native `<input type="date">` |
 | Dropdown | `motownict/ux-dropdown` | [`src/Dropdown`](src/Dropdown/README.md) | A themeable dropdown that enhances a native `<select>` |
+| Stepper | `motownict/ux-stepper` | [`src/Stepper`](src/Stepper/README.md) | A themeable "− count +" control that enhances a native `<input type="number">` |
 
 ## Install
 
