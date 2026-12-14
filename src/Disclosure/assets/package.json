@@ -1,0 +1,33 @@
+{
+    "name": "@motownict/ux-disclosure",
+    "description": "Smooth opening and closing of native details elements, with an open all / close all control, as a Stimulus controller for Symfony UX.",
+    "license": "AGPL-3.0-or-later",
+    "version": "0.1.0",
+    "keywords": [
+        "symfony-ux"
+    ],
+    "type": "module",
+    "files": [
+        "dist"
+    ],
+    "main": "dist/controller.js",
+    "symfony": {
+        "controllers": {
+            "disclosure": {
+                "main": "dist/controller.js",
+                "webpackMode": "eager",
+                "fetch": "eager",
+                "enabled": true,
+                "autoimport": {
+                    "@motownict/ux-disclosure/dist/style.css": true
+                }
+            }
+        },
+        "importmap": {
+            "@hotwired/stimulus": "^3.0.0"
+        }
+    },
+    "peerDependencies": {
+        "@hotwired/stimulus": "^3.0.0"
+    }
+}

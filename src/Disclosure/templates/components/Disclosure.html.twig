@@ -1,0 +1,11 @@
+{#
+    Without JavaScript the items are plain details elements that open and close; the open all button stays hidden,
+    since it would do nothing. The container is the controller element: stimulus_controller() derives
+    "motownict--ux-disclosure--disclosure" from the package and controller names.
+#}
+<div{{ attributes.defaults(stimulus_controller('@motownict/ux-disclosure/disclosure', this.controllerValues).toArray()|merge({class: 'ux-disclosure'})) }}>
+    {%- if toggleAll %}
+    <button type="button" hidden aria-expanded="false" {{ stimulus_action('@motownict/ux-disclosure/disclosure', 'toggleAll') }} {{ stimulus_target('@motownict/ux-disclosure/disclosure', 'toggleAll') }}>{{ openAllLabel ?? 'Open all' }}</button>
+    {%- endif %}
+    {% block content %}{% endblock %}
+</div>

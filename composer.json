@@ -23,6 +23,8 @@
         "psr-4": {
             "Motownict\\UX\\Datepicker\\": "src/Datepicker/src/",
             "Motownict\\UX\\Datepicker\\Tests\\": "src/Datepicker/tests/",
+            "Motownict\\UX\\Disclosure\\": "src/Disclosure/src/",
+            "Motownict\\UX\\Disclosure\\Tests\\": "src/Disclosure/tests/",
             "Motownict\\UX\\Dropdown\\": "src/Dropdown/src/",
             "Motownict\\UX\\Dropdown\\Tests\\": "src/Dropdown/tests/"
         }
@@ -32,10 +34,12 @@
         "cs:check": "php-cs-fixer fix --dry-run --diff",
         "phpstan": [
             "phpstan analyse --configuration=src/Datepicker/phpstan.dist.neon --no-progress",
+            "phpstan analyse --configuration=src/Disclosure/phpstan.dist.neon --no-progress",
             "phpstan analyse --configuration=src/Dropdown/phpstan.dist.neon --no-progress"
         ],
         "test": [
             "phpunit --configuration=src/Datepicker/phpunit.dist.xml",
+            "phpunit --configuration=src/Disclosure/phpunit.dist.xml",
             "phpunit --configuration=src/Dropdown/phpunit.dist.xml"
         ],
         "test:js": "npm test",
