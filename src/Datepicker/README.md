@@ -7,6 +7,9 @@ that renders the markup. No Node build step, no JavaScript to write. Install the
 
 > Part of Motown ICT UX: one small Symfony bundle per control.
 
+**This repository is a READ-ONLY sub-tree split**. See https://github.com/motownict/ux to create issues or submit
+pull requests.
+
 ## Contents
 
 - [Why](#why)

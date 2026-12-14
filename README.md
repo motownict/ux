@@ -99,15 +99,25 @@ to the `phpstan` and `test` scripts in the root `composer.json`, and add its row
 
 ### Publishing a package
 
-Each package is mirrored to its own repository, `motownict/ux-<name>`, which is what applications install. After a
-change is on `main`:
+Each package is mirrored to its own read-only repository, `motownict/ux-<name>`, which is what applications and
+Packagist install. The packages and their folders are listed in [`splitsh.json`](splitsh.json), in the format
+symfony/ux uses. The [Split packages](.github/workflows/split.yml) workflow runs [`bin/split.sh`](bin/split.sh) on
+every push to `main` and on every `v*` tag: the folder's history goes to the package's `main`, a tag to the same tag
+in every package.
+
+The workflow pushes with one deploy key per package: the public half on the package repository with write access, the
+private half in this repository's secrets as `SPLIT_KEY_UX_<NAME>`. A new package needs its repository, its key, a line
+in `splitsh.json` and a line in the workflow's `env`.
+
+By hand, with your own access to the package repositories:
 
 ```console
-bin/split.sh            # every package
-bin/split.sh Dropdown   # one package
+bin/split.sh                   # main of every package
+bin/split.sh ux-dropdown       # one package
+bin/split.sh --tag v0.1.0      # a tag, to every package
 ```
 
-The package repositories are written by this script only; changes are made here.
+The package repositories are written by the split only; changes are made here.
 
 ## Requirements
 

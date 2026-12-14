@@ -1,0 +1,38 @@
+# Keeps each package's read-only repository in step with this one, as symfony/ux does for its packages
+# (https://github.com/symfony/ux/blob/3.x/splitsh.json): every push to main is split to the packages' main branch,
+# every version tag to the same tag in each package. The packages are listed in splitsh.json; bin/split.sh does the work.
+name: Split packages
+
+on:
+    push:
+        branches: [main]
+        tags: ['v*']
+
+permissions:
+    contents: read
+
+concurrency:
+    group: split
+    cancel-in-progress: false
+
+jobs:
+    split:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
+
+            - name: Split and push
+              env:
+                  SPLIT_KEY_UX_DROPDOWN: ${{ secrets.SPLIT_KEY_UX_DROPDOWN }}
+                  SPLIT_KEY_UX_DATEPICKER: ${{ secrets.SPLIT_KEY_UX_DATEPICKER }}
+                  REF_TYPE: ${{ github.ref_type }}
+                  REF_NAME: ${{ github.ref_name }}
+              run: |
+                  if [ "$REF_TYPE" = tag ]; then
+                      bin/split.sh --tag "$REF_NAME"
+                  else
+                      bin/split.sh
+                  fi
