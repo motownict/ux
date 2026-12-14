@@ -1,0 +1,8 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - config
+        - tests
+    bootstrapFiles:
+        - tests/bootstrap.php

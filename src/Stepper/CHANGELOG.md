@@ -1,0 +1,19 @@
+# Changelog
+
+Notable changes to `motownict/ux-stepper`, newest first. Versions follow [Semantic Versioning](https://semver.org).
+
+## Contents
+
+- [0.1.0](#010)
+
+## 0.1.0
+
+Not released yet.
+
+- Stimulus controller `motownict--ux-stepper--stepper`, connected to a native `<input type="number">`: decrease and
+  increase buttons beside the input, step, minimum and maximum from its attributes, hold to repeat, typed values
+  clamped, `Home` and `End`, disabled and read-only input.
+- Stylesheet themed through `--ux-*` custom properties, loaded with the controller.
+- Twig component `Motownict:Stepper`, registered when TwigComponentBundle is.
+- AssetMapper path `@motownict/ux-stepper`, registered when AssetMapper is available.
+- Licence: AGPL-3.0-or-later.

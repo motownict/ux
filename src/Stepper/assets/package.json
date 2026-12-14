@@ -1,0 +1,33 @@
+{
+    "name": "@motownict/ux-stepper",
+    "description": "A themeable stepper that enhances a native number input with decrease and increase buttons, as a Stimulus controller for Symfony UX.",
+    "license": "AGPL-3.0-or-later",
+    "version": "0.1.0",
+    "keywords": [
+        "symfony-ux"
+    ],
+    "type": "module",
+    "files": [
+        "dist"
+    ],
+    "main": "dist/controller.js",
+    "symfony": {
+        "controllers": {
+            "stepper": {
+                "main": "dist/controller.js",
+                "webpackMode": "eager",
+                "fetch": "eager",
+                "enabled": true,
+                "autoimport": {
+                    "@motownict/ux-stepper/dist/style.css": true
+                }
+            }
+        },
+        "importmap": {
+            "@hotwired/stimulus": "^3.0.0"
+        }
+    },
+    "peerDependencies": {
+        "@hotwired/stimulus": "^3.0.0"
+    }
+}
