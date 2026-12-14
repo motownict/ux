@@ -28,7 +28,9 @@
             "Motownict\\UX\\Dropdown\\": "src/Dropdown/src/",
             "Motownict\\UX\\Dropdown\\Tests\\": "src/Dropdown/tests/",
             "Motownict\\UX\\Stepper\\": "src/Stepper/src/",
-            "Motownict\\UX\\Stepper\\Tests\\": "src/Stepper/tests/"
+            "Motownict\\UX\\Stepper\\Tests\\": "src/Stepper/tests/",
+            "Motownict\\UX\\Viewer\\": "src/Viewer/src/",
+            "Motownict\\UX\\Viewer\\Tests\\": "src/Viewer/tests/"
         }
     },
     "scripts": {
@@ -38,13 +40,15 @@
             "phpstan analyse --configuration=src/Datepicker/phpstan.dist.neon --no-progress",
             "phpstan analyse --configuration=src/Disclosure/phpstan.dist.neon --no-progress",
             "phpstan analyse --configuration=src/Dropdown/phpstan.dist.neon --no-progress",
-            "phpstan analyse --configuration=src/Stepper/phpstan.dist.neon --no-progress"
+            "phpstan analyse --configuration=src/Stepper/phpstan.dist.neon --no-progress",
+            "phpstan analyse --configuration=src/Viewer/phpstan.dist.neon --no-progress"
         ],
         "test": [
             "phpunit --configuration=src/Datepicker/phpunit.dist.xml",
             "phpunit --configuration=src/Disclosure/phpunit.dist.xml",
             "phpunit --configuration=src/Dropdown/phpunit.dist.xml",
-            "phpunit --configuration=src/Stepper/phpunit.dist.xml"
+            "phpunit --configuration=src/Stepper/phpunit.dist.xml",
+            "phpunit --configuration=src/Viewer/phpunit.dist.xml"
         ],
         "test:js": "npm test",
         "check": [

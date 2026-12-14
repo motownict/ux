@@ -1,0 +1,9 @@
+{#
+    Without JavaScript the content is plain images, and links where the gallery wraps them in one. The wrapper is the
+    controller element: stimulus_controller() derives "motownict--ux-viewer--viewer" from the package and controller
+    names and renders each option as a Stimulus value attribute. What is written between the component's tags is its
+    "content" block (symfony/ux-twig-component src/Twig/TwigPreLexer.php).
+#}
+<div{{ attributes.defaults(stimulus_controller('@motownict/ux-viewer/viewer', this.controllerValues)) }}>
+    {%- block content %}{% endblock -%}
+</div>

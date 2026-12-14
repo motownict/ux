@@ -30,6 +30,7 @@ jobs:
                   SPLIT_KEY_UX_DISCLOSURE: ${{ secrets.SPLIT_KEY_UX_DISCLOSURE }}
                   SPLIT_KEY_UX_DROPDOWN: ${{ secrets.SPLIT_KEY_UX_DROPDOWN }}
                   SPLIT_KEY_UX_STEPPER: ${{ secrets.SPLIT_KEY_UX_STEPPER }}
+                  SPLIT_KEY_UX_VIEWER: ${{ secrets.SPLIT_KEY_UX_VIEWER }}
                   REF_TYPE: ${{ github.ref_type }}
                   REF_NAME: ${{ github.ref_name }}
               run: |
