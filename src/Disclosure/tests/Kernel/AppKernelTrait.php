@@ -28,9 +28,10 @@ trait AppKernelTrait
         return __DIR__;
     }
 
+    // One folder per checkout: a container cached by another clone or worktree would point at its files.
     private function createTmpDir(string $type): string
     {
-        $dir = sys_get_temp_dir().'/motownict_ux_disclosure/'.(new \ReflectionClass($this))->getShortName().'/'.$type;
+        $dir = sys_get_temp_dir().'/motownict_ux_disclosure_'.substr(hash('xxh3', \dirname(__DIR__, 2)), 0, 12).'/'.(new \ReflectionClass($this))->getShortName().'/'.$type;
 
         if (!is_dir($dir) && !@mkdir($dir, 0o777, true) && !is_dir($dir)) {
             throw new \RuntimeException(\sprintf('Could not create the directory "%s".', $dir));

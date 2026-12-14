@@ -27,6 +27,13 @@ final class BundleBootTest extends KernelTestCase
         self::assertFalse($container->has('.motownict_ux_disclosure.twig_component.disclosure_item'));
     }
 
+    public function testEachCheckoutKeepsItsOwnTestCache(): void
+    {
+        $kernel = new FrameworkAppKernel('test', true);
+
+        self::assertStringContainsString(substr(hash('xxh3', \dirname(__DIR__)), 0, 12), $kernel->getCacheDir());
+    }
+
     public function testTheBundleIsNamedAfterItsPackage(): void
     {
         $bundle = new MotownictUXDisclosureBundle();
