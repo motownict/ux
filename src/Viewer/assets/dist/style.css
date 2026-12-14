@@ -1,0 +1,243 @@
+/*
+ * Hand-written stylesheet, loaded through the controller's "autoimport" in assets/package.json.
+ *
+ * Brand-neutral: a site themes the control by setting these custom properties on :root or any ancestor.
+ *   --ux-bg --ux-fg --ux-accent --ux-radius-pop --ux-overlay --ux-on-overlay
+ * The dialog is appended to <body>, so its properties are read from :root or <body>.
+ */
+
+/* Zero specificity: any position the application gives the gallery wins. */
+:where(.ux-viewer-gallery) {
+    position: relative;
+}
+
+.ux-viewer__opener {
+    cursor: zoom-in;
+}
+
+.ux-viewer__opener:focus-visible {
+    outline: 2px solid var(--ux-accent, #1a1a1a);
+    outline-offset: 3px;
+}
+
+.ux-viewer__all {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ux-bg, #fff);
+    color: var(--ux-fg, #1a1a1a);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+.ux-viewer__all:hover {
+    transform: translateY(-1px);
+}
+
+.ux-viewer__all:focus-visible {
+    outline: 2px solid var(--ux-accent, #1a1a1a);
+    outline-offset: 2px;
+}
+
+.ux-viewer {
+    --_overlay: var(--ux-overlay, rgba(16, 16, 16, .94));
+    --_on-overlay: var(--ux-on-overlay, #fff);
+    --_radius-pop: var(--ux-radius-pop, 12px);
+
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) 72px;
+    grid-template-rows: 64px minmax(0, 1fr) 64px;
+    align-items: center;
+    justify-items: center;
+    background: var(--_overlay);
+    color: var(--_on-overlay);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .3s, visibility 0s .3s;
+}
+
+.ux-viewer--open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity .3s;
+}
+
+.ux-viewer:focus {
+    outline: 0;
+}
+
+.ux-viewer__figure {
+    grid-area: 2 / 2;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+}
+
+.ux-viewer__image {
+    width: auto;
+    height: auto;
+    max-width: min(100%, calc(100vw - 160px));
+    max-height: calc(100vh - 136px);
+    object-fit: contain;
+    border-radius: var(--_radius-pop);
+    opacity: 0;
+    transform: scale(.97);
+    transition: opacity .3s, transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+
+.ux-viewer--open .ux-viewer__image--in {
+    opacity: 1;
+    transform: none;
+}
+
+.ux-viewer__caption {
+    grid-area: 3 / 1 / 4 / 4;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-size: 14px;
+}
+
+.ux-viewer__text {
+    font-weight: 500;
+}
+
+.ux-viewer__counter {
+    opacity: .65;
+    font-variant-numeric: tabular-nums;
+}
+
+.ux-viewer__close,
+.ux-viewer__nav {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--_on-overlay) 12%, transparent);
+    color: inherit;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.ux-viewer__close:hover,
+.ux-viewer__nav:hover {
+    background: color-mix(in srgb, var(--_on-overlay) 24%, transparent);
+}
+
+.ux-viewer__close:focus-visible,
+.ux-viewer__nav:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.ux-viewer__nav[hidden] {
+    display: none;
+}
+
+.ux-viewer__close {
+    grid-area: 1 / 3;
+}
+
+.ux-viewer__close::before,
+.ux-viewer__close::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+    transform: rotate(45deg);
+}
+
+.ux-viewer__close::after {
+    transform: rotate(-45deg);
+}
+
+.ux-viewer__nav--previous {
+    grid-area: 2 / 1;
+}
+
+.ux-viewer__nav--next {
+    grid-area: 2 / 3;
+}
+
+.ux-viewer__nav::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateX(2px) rotate(45deg);
+}
+
+.ux-viewer__nav--next::before {
+    transform: translateX(-2px) rotate(225deg);
+}
+
+@media (max-width: 640px) {
+    .ux-viewer {
+        grid-template-columns: 8px minmax(0, 1fr) 8px;
+    }
+
+    .ux-viewer__image {
+        max-width: calc(100vw - 16px);
+    }
+
+    .ux-viewer__close {
+        grid-area: 1 / 2;
+        justify-self: end;
+    }
+
+    .ux-viewer__nav--previous,
+    .ux-viewer__nav--next {
+        grid-area: 3 / 2;
+        z-index: 1;
+    }
+
+    .ux-viewer__nav--previous {
+        justify-self: start;
+    }
+
+    .ux-viewer__nav--next {
+        justify-self: end;
+    }
+
+    .ux-viewer__caption {
+        grid-area: 3 / 2;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ux-viewer__all,
+    .ux-viewer,
+    .ux-viewer--open,
+    .ux-viewer__image,
+    .ux-viewer__close,
+    .ux-viewer__nav {
+        transition: none;
+    }
+}

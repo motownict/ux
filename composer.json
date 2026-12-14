@@ -24,7 +24,9 @@
             "Motownict\\UX\\Datepicker\\": "src/Datepicker/src/",
             "Motownict\\UX\\Datepicker\\Tests\\": "src/Datepicker/tests/",
             "Motownict\\UX\\Dropdown\\": "src/Dropdown/src/",
-            "Motownict\\UX\\Dropdown\\Tests\\": "src/Dropdown/tests/"
+            "Motownict\\UX\\Dropdown\\Tests\\": "src/Dropdown/tests/",
+            "Motownict\\UX\\Viewer\\": "src/Viewer/src/",
+            "Motownict\\UX\\Viewer\\Tests\\": "src/Viewer/tests/"
         }
     },
     "scripts": {
@@ -32,11 +34,13 @@
         "cs:check": "php-cs-fixer fix --dry-run --diff",
         "phpstan": [
             "phpstan analyse --configuration=src/Datepicker/phpstan.dist.neon --no-progress",
-            "phpstan analyse --configuration=src/Dropdown/phpstan.dist.neon --no-progress"
+            "phpstan analyse --configuration=src/Dropdown/phpstan.dist.neon --no-progress",
+            "phpstan analyse --configuration=src/Viewer/phpstan.dist.neon --no-progress"
         ],
         "test": [
             "phpunit --configuration=src/Datepicker/phpunit.dist.xml",
-            "phpunit --configuration=src/Dropdown/phpunit.dist.xml"
+            "phpunit --configuration=src/Dropdown/phpunit.dist.xml",
+            "phpunit --configuration=src/Viewer/phpunit.dist.xml"
         ],
         "test:js": "npm test",
         "check": [

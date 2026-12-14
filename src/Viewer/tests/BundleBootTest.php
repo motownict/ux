@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Motownict\UX\Viewer\Tests;
+
+use Motownict\UX\Viewer\MotownictUXViewerBundle;
+use Motownict\UX\Viewer\Tests\Kernel\FrameworkAppKernel;
+use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+
+final class BundleBootTest extends KernelTestCase
+{
+    protected static function getKernelClass(): string
+    {
+        return FrameworkAppKernel::class;
+    }
+
+    public function testItBootsWithoutTwigComponentAndWithoutAssetMapper(): void
+    {
+        $kernel = self::bootKernel();
+        $container = self::getContainer();
+
+        self::assertInstanceOf(MotownictUXViewerBundle::class, $kernel->getBundle('MotownictUXViewerBundle'));
+        self::assertFalse($container->has('asset_mapper'));
+        self::assertFalse($container->has('ux.twig_component.component_factory'));
+        self::assertFalse($container->has('.motownict_ux_viewer.twig_component.viewer'));
+    }
+
+    public function testTheBundleIsNamedAfterItsPackage(): void
+    {
+        $bundle = new MotownictUXViewerBundle();
+
+        self::assertSame('motownict_ux_viewer', $bundle->getContainerExtension()?->getAlias());
+        self::assertSame(\dirname(__DIR__), $bundle->getPath());
+    }
+}

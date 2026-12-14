@@ -20,6 +20,7 @@ Applications need no Node build step to use any of them.
 |---|---|---|---|
 | Datepicker | `motownict/ux-datepicker` | [`src/Datepicker`](src/Datepicker/README.md) | A themeable date picker that enhances a native `<input type="date">` |
 | Dropdown | `motownict/ux-dropdown` | [`src/Dropdown`](src/Dropdown/README.md) | A themeable dropdown that enhances a native `<select>` |
+| Viewer | `motownict/ux-viewer` | [`src/Viewer`](src/Viewer/README.md) | A themeable photo viewer that opens the images of a gallery full screen |
 
 ## Install
 
