@@ -1,0 +1,54 @@
+{
+    "name": "motownict/ux-disclosure",
+    "description": "Smooth opening and closing of native details elements, with an open all / close all control: Stimulus controller, stylesheet and Twig components for Symfony UX.",
+    "type": "symfony-bundle",
+    "keywords": [
+        "symfony-ux",
+        "disclosure",
+        "details",
+        "accordion",
+        "stimulus",
+        "twig-component"
+    ],
+    "license": "AGPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Motown ICT"
+        }
+    ],
+    "require": {
+        "php": ">=8.4",
+        "symfony/config": "^7.4",
+        "symfony/dependency-injection": "^7.4",
+        "symfony/http-kernel": "^7.4",
+        "symfony/stimulus-bundle": "^3.0"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.0",
+        "symfony/asset-mapper": "^7.4",
+        "symfony/framework-bundle": "^7.4",
+        "symfony/twig-bundle": "^7.4",
+        "symfony/ux-twig-component": "^3.0"
+    },
+    "suggest": {
+        "symfony/asset-mapper": "To serve the controller and its stylesheet without a Node build step",
+        "symfony/ux-twig-component": "To render the container and its items with <twig:Motownict:Disclosure> and <twig:Motownict:Disclosure:Item>"
+    },
+    "conflict": {
+        "symfony/flex": "<1.13"
+    },
+    "autoload": {
+        "psr-4": {
+            "Motownict\\UX\\Disclosure\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Motownict\\UX\\Disclosure\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

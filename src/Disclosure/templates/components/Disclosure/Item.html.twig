@@ -1,0 +1,7 @@
+{#
+    A native details element. The content sits in one element, so the controller animates a single box.
+#}
+<details{% if open %} open{% endif %}{% if name is not null %} name="{{ name }}"{% endif %}{{ attributes }}>
+    <summary>{{ summary }}</summary>
+    <div class="ux-disclosure__content">{% block content %}{% endblock %}</div>
+</details>

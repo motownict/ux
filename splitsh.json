@@ -1,6 +1,7 @@
 {
     "subtrees": {
         "ux-dropdown": "src/Dropdown",
-        "ux-datepicker": "src/Datepicker"
+        "ux-datepicker": "src/Datepicker",
+        "ux-disclosure": "src/Disclosure"
     }
 }
