@@ -4,11 +4,11 @@ Notable changes to `motownict/ux-dropdown`, newest first. Versions follow [Seman
 
 ## Contents
 
-- [0.1.0](#010)
+- [0.1.0 — 2026-12-14](#010--2026-12-14)
 
-## 0.1.0
+## 0.1.0 — 2026-12-14
 
-Not released yet.
+First release.
 
 - Stimulus controller `motownict--ux-dropdown--dropdown`, connected to a native `<select>`: button, popover
   listbox, keyboard, type-ahead, upward opening, disabled options and disabled select.

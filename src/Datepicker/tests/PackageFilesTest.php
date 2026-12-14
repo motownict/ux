@@ -99,6 +99,14 @@ final class PackageFilesTest extends TestCase
         }
     }
 
+    public function testAClosedPopoverTakesNoPointerWhileItFadesOut(): void
+    {
+        $css = (string) file_get_contents($this->path('assets/dist/style.css'));
+
+        self::assertMatchesRegularExpression('/^\.ux-datepicker__popover \{[^}]*pointer-events: none;/m', $css);
+        self::assertMatchesRegularExpression('/^\.ux-datepicker--open > \.ux-datepicker__popover \{[^}]*pointer-events: auto;/m', $css);
+    }
+
     private function path(string $relative): string
     {
         return \dirname(__DIR__).'/'.$relative;

@@ -4,11 +4,11 @@ Notable changes to `motownict/ux-datepicker`, newest first. Versions follow [Sem
 
 ## Contents
 
-- [0.1.0](#010)
+- [0.1.0 — 2026-12-14](#010--2026-12-14)
 
-## 0.1.0
+## 0.1.0 — 2026-12-14
 
-Not released yet.
+First release.
 
 - Stimulus controller `motownict--ux-datepicker--datepicker`, connected to a native `<input type="date">`: button
   with the date in the page's locale, popover calendar, minimum and maximum dates, week start, keyboard, upward
