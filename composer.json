@@ -33,6 +33,8 @@
             "Motownict\\UX\\Sort\\Tests\\": "src/Sort/tests/",
             "Motownict\\UX\\Stepper\\": "src/Stepper/src/",
             "Motownict\\UX\\Stepper\\Tests\\": "src/Stepper/tests/",
+            "Motownict\\UX\\Tabs\\": "src/Tabs/src/",
+            "Motownict\\UX\\Tabs\\Tests\\": "src/Tabs/tests/",
             "Motownict\\UX\\Viewer\\": "src/Viewer/src/",
             "Motownict\\UX\\Viewer\\Tests\\": "src/Viewer/tests/"
         }
@@ -47,6 +49,7 @@
             "phpstan analyse --configuration=src/Scrollspy/phpstan.dist.neon --no-progress",
             "phpstan analyse --configuration=src/Sort/phpstan.dist.neon --no-progress",
             "phpstan analyse --configuration=src/Stepper/phpstan.dist.neon --no-progress",
+            "phpstan analyse --configuration=src/Tabs/phpstan.dist.neon --no-progress",
             "phpstan analyse --configuration=src/Viewer/phpstan.dist.neon --no-progress"
         ],
         "test": [
@@ -56,6 +59,7 @@
             "phpunit --configuration=src/Scrollspy/phpunit.dist.xml",
             "phpunit --configuration=src/Sort/phpunit.dist.xml",
             "phpunit --configuration=src/Stepper/phpunit.dist.xml",
+            "phpunit --configuration=src/Tabs/phpunit.dist.xml",
             "phpunit --configuration=src/Viewer/phpunit.dist.xml"
         ],
         "test:js": "npm test",

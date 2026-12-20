@@ -1,0 +1,9 @@
+{#
+    Without JavaScript the list stays hidden and empty, and every panel shows under its heading. The controller moves
+    the headings into the list and makes them tabs. The container is the controller element: stimulus_controller()
+    derives "motownict--ux-tabs--tabs" from the package and controller names.
+#}
+<div{{ attributes.defaults(stimulus_controller('@motownict/ux-tabs/tabs', this.controllerValues).toArray()|merge({class: 'ux-tabs'})) }}>
+    <div class="ux-tabs__list" hidden {{ stimulus_target('@motownict/ux-tabs/tabs', 'list') }}></div>
+    {% block content %}{% endblock %}
+</div>

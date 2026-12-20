@@ -1,0 +1,7 @@
+{#
+    The heading becomes the tab; every other attribute lands on the panel, an id included, which the URL hash and the
+    container's data-on name.
+#}
+{%- set heading = this.heading -%}
+<{{ heading }} class="ux-tabs__label"{% if selected %} data-selected{% endif %} {{ stimulus_target('@motownict/ux-tabs/tabs', 'tab') }}>{{ label }}</{{ heading }}>
+<div{{ attributes.defaults(stimulus_target('@motownict/ux-tabs/tabs', 'panel').toArray()|merge({class: 'ux-tabs__panel'})) }}>{% block content %}{% endblock %}</div>

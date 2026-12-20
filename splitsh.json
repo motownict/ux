@@ -6,6 +6,7 @@
         "ux-scrollspy": "src/Scrollspy",
         "ux-sort": "src/Sort",
         "ux-stepper": "src/Stepper",
+        "ux-tabs": "src/Tabs",
         "ux-viewer": "src/Viewer"
     }
 }

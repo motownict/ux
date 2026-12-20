@@ -32,6 +32,7 @@ jobs:
                   SPLIT_KEY_UX_SCROLLSPY: ${{ secrets.SPLIT_KEY_UX_SCROLLSPY }}
                   SPLIT_KEY_UX_SORT: ${{ secrets.SPLIT_KEY_UX_SORT }}
                   SPLIT_KEY_UX_STEPPER: ${{ secrets.SPLIT_KEY_UX_STEPPER }}
+                  SPLIT_KEY_UX_TABS: ${{ secrets.SPLIT_KEY_UX_TABS }}
                   SPLIT_KEY_UX_VIEWER: ${{ secrets.SPLIT_KEY_UX_VIEWER }}
                   REF_TYPE: ${{ github.ref_type }}
                   REF_NAME: ${{ github.ref_name }}
