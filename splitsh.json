@@ -4,6 +4,7 @@
         "ux-disclosure": "src/Disclosure",
         "ux-dropdown": "src/Dropdown",
         "ux-scrollspy": "src/Scrollspy",
+        "ux-sort": "src/Sort",
         "ux-stepper": "src/Stepper",
         "ux-viewer": "src/Viewer"
     }

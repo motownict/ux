@@ -29,6 +29,8 @@
             "Motownict\\UX\\Dropdown\\Tests\\": "src/Dropdown/tests/",
             "Motownict\\UX\\Scrollspy\\": "src/Scrollspy/src/",
             "Motownict\\UX\\Scrollspy\\Tests\\": "src/Scrollspy/tests/",
+            "Motownict\\UX\\Sort\\": "src/Sort/src/",
+            "Motownict\\UX\\Sort\\Tests\\": "src/Sort/tests/",
             "Motownict\\UX\\Stepper\\": "src/Stepper/src/",
             "Motownict\\UX\\Stepper\\Tests\\": "src/Stepper/tests/",
             "Motownict\\UX\\Viewer\\": "src/Viewer/src/",
@@ -43,6 +45,7 @@
             "phpstan analyse --configuration=src/Disclosure/phpstan.dist.neon --no-progress",
             "phpstan analyse --configuration=src/Dropdown/phpstan.dist.neon --no-progress",
             "phpstan analyse --configuration=src/Scrollspy/phpstan.dist.neon --no-progress",
+            "phpstan analyse --configuration=src/Sort/phpstan.dist.neon --no-progress",
             "phpstan analyse --configuration=src/Stepper/phpstan.dist.neon --no-progress",
             "phpstan analyse --configuration=src/Viewer/phpstan.dist.neon --no-progress"
         ],
@@ -51,6 +54,7 @@
             "phpunit --configuration=src/Disclosure/phpunit.dist.xml",
             "phpunit --configuration=src/Dropdown/phpunit.dist.xml",
             "phpunit --configuration=src/Scrollspy/phpunit.dist.xml",
+            "phpunit --configuration=src/Sort/phpunit.dist.xml",
             "phpunit --configuration=src/Stepper/phpunit.dist.xml",
             "phpunit --configuration=src/Viewer/phpunit.dist.xml"
         ],

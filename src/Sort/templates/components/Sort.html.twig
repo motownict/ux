@@ -1,0 +1,15 @@
+{#
+    Hidden until the controller connects: without JavaScript the buttons would do nothing. The group is the
+    controller element: stimulus_controller() derives "motownict--ux-sort--sort" from the package and controller
+    names. The visible label is hidden from assistive technology, which reads the group's aria-label instead.
+#}
+{%- set group = {class: 'ux-sort', role: 'group', hidden: true} -%}
+{%- if label is not null %}{% set group = group|merge({'aria-label': label}) %}{% endif -%}
+<div{{ attributes.defaults(stimulus_controller('@motownict/ux-sort/sort', this.controllerValues).toArray()|merge(group)) }}>
+    {%- if label is not null %}
+    <span class="ux-sort__label" aria-hidden="true">{{ label }}</span>
+    {%- endif %}
+    {%- for option, text in options %}
+    <button type="button" class="ux-sort__button" value="{{ option }}" aria-pressed="{{ this.isPressed(option) ? 'true' : 'false' }}" {{ stimulus_target('@motownict/ux-sort/sort', 'button') }}>{{ text }}</button>
+    {%- endfor %}
+</div>
