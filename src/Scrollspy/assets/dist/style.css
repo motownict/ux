@@ -1,0 +1,187 @@
+/*
+ * Hand-written stylesheet, loaded through the controller's "autoimport" in assets/package.json.
+ *
+ * A sticky bar with the links in one row and an underline under the current one; folded (the controller sets
+ * ux-scrollspy--folded) it is one line, a toggle naming the current section, and the links drop down under it.
+ * Brand-neutral: a site themes it by setting these custom properties on :root or any ancestor.
+ *   --ux-bg --ux-fg --ux-dim --ux-line --ux-accent --ux-radius --ux-h --ux-shadow
+ *   --ux-scrollspy-top --ux-scrollspy-width --ux-scrollspy-gutter
+ * The controller publishes --ux-scrollspy-offset on the root element: the sticky top plus the bar's height.
+ */
+.ux-scrollspy {
+    --_bg: var(--ux-bg, #fff);
+    --_fg: var(--ux-fg, #1a1a1a);
+    --_dim: var(--ux-dim, #6b6b6b);
+    --_line: var(--ux-line, #c9c9c9);
+    --_accent: var(--ux-accent, #1a1a1a);
+    --_radius: var(--ux-radius, 8px);
+    --_h: var(--ux-h, 46px);
+    --_shadow: var(--ux-shadow, 0 22px 44px -26px rgba(0, 0, 0, .45));
+    --_pad: max(var(--ux-scrollspy-gutter, 16px), (100% - var(--ux-scrollspy-width, 100%)) / 2);
+
+    position: sticky;
+    top: var(--ux-scrollspy-top, 0px);
+    z-index: 40;
+    box-sizing: border-box;
+    padding-inline: var(--_pad);
+    background: var(--_bg);
+    border-bottom: 1px solid var(--_line);
+}
+
+.ux-scrollspy__links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 26px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--_dim);
+}
+
+/* With the controller the row never wraps: links that do not fit fold the bar instead. */
+.ux-scrollspy--ready .ux-scrollspy__links {
+    flex-wrap: nowrap;
+}
+
+.ux-scrollspy__links > li {
+    display: flex;
+    flex: none;
+}
+
+.ux-scrollspy__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: var(--_h);
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .2s;
+}
+
+.ux-scrollspy__link:hover {
+    color: var(--_fg);
+}
+
+.ux-scrollspy__link--current {
+    color: var(--_accent);
+}
+
+.ux-scrollspy__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--_accent);
+    transform: scaleX(0);
+    transition: transform .2s;
+}
+
+.ux-scrollspy__link--current::after {
+    transform: scaleX(1);
+}
+
+.ux-scrollspy__link:focus-visible,
+.ux-scrollspy__toggle:focus-visible {
+    outline: 2px solid var(--_accent);
+    outline-offset: -2px;
+    border-radius: var(--_radius);
+}
+
+.ux-scrollspy__toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: var(--_h);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    color: var(--_dim);
+    text-align: left;
+    cursor: pointer;
+}
+
+.ux-scrollspy__toggle[hidden] {
+    display: none;
+}
+
+.ux-scrollspy__current {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 600;
+    color: var(--_fg);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ux-scrollspy__caret {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-right: 3px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform .2s;
+}
+
+.ux-scrollspy--open .ux-scrollspy__caret {
+    transform: translateY(1px) rotate(225deg);
+}
+
+/* Hidden by visibility, not display, so the list can fade; visibility also keeps its links out of the tab order. */
+.ux-scrollspy--folded .ux-scrollspy__links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    max-height: calc(100dvh - var(--ux-scrollspy-offset, 0px) - 24px);
+    overflow-y: auto;
+    padding: 4px var(--_pad) 10px;
+    background: var(--_bg);
+    border-bottom: 1px solid var(--_line);
+    box-shadow: var(--_shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity .22s, transform .22s, visibility 0s .22s;
+}
+
+.ux-scrollspy--folded.ux-scrollspy--open .ux-scrollspy__links {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .22s, transform .22s;
+}
+
+.ux-scrollspy--folded .ux-scrollspy__link {
+    flex: 1;
+    min-height: 44px;
+    border-top: 1px solid var(--_line);
+    font-size: 15px;
+}
+
+.ux-scrollspy--folded .ux-scrollspy__link::after {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ux-scrollspy__link,
+    .ux-scrollspy__link::after,
+    .ux-scrollspy__caret,
+    .ux-scrollspy--folded .ux-scrollspy__links,
+    .ux-scrollspy--folded.ux-scrollspy--open .ux-scrollspy__links {
+        transition: none;
+    }
+}

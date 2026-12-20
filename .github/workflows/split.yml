@@ -29,6 +29,7 @@ jobs:
                   SPLIT_KEY_UX_DATEPICKER: ${{ secrets.SPLIT_KEY_UX_DATEPICKER }}
                   SPLIT_KEY_UX_DISCLOSURE: ${{ secrets.SPLIT_KEY_UX_DISCLOSURE }}
                   SPLIT_KEY_UX_DROPDOWN: ${{ secrets.SPLIT_KEY_UX_DROPDOWN }}
+                  SPLIT_KEY_UX_SCROLLSPY: ${{ secrets.SPLIT_KEY_UX_SCROLLSPY }}
                   SPLIT_KEY_UX_STEPPER: ${{ secrets.SPLIT_KEY_UX_STEPPER }}
                   SPLIT_KEY_UX_VIEWER: ${{ secrets.SPLIT_KEY_UX_VIEWER }}
                   REF_TYPE: ${{ github.ref_type }}
