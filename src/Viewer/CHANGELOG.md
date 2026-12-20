@@ -4,11 +4,11 @@ Notable changes to `motownict/ux-viewer`, newest first. Versions follow [Semanti
 
 ## Contents
 
-- [0.1.0](#010)
+- [0.2.0 — 2026-12-20](#020--2026-12-20)
 
-## 0.1.0
+## 0.2.0 — 2026-12-20
 
-Not released yet.
+First release. The package was added to Motown ICT UX after 0.1.0, so its first version is the repository's 0.2.0.
 
 - Stimulus controller `motownict--ux-viewer--viewer`, connected to a gallery element: every image inside opens in
   one shared full-screen modal dialog with caption, counter, previous and next, arrow keys, swipe, focus trap,

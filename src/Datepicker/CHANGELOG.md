@@ -4,7 +4,12 @@ Notable changes to `motownict/ux-datepicker`, newest first. Versions follow [Sem
 
 ## Contents
 
+- [0.2.0 — 2026-12-20](#020--2026-12-20)
 - [0.1.0 — 2026-12-14](#010--2026-12-14)
+
+## 0.2.0 — 2026-12-20
+
+No change to this package; released with the first versions of ux-disclosure, ux-stepper and ux-viewer.
 
 ## 0.1.0 — 2026-12-14
 

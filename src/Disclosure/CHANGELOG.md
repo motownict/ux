@@ -4,11 +4,11 @@ Notable changes to `motownict/ux-disclosure`, newest first. Versions follow [Sem
 
 ## Contents
 
-- [0.1.0](#010)
+- [0.2.0 — 2026-12-20](#020--2026-12-20)
 
-## 0.1.0
+## 0.2.0 — 2026-12-20
 
-Not released yet.
+First release. The package was added to Motown ICT UX after 0.1.0, so its first version is the repository's 0.2.0.
 
 - Stimulus controller `motownict--ux-disclosure--disclosure`, connected to a container of native `<details>`:
   animated opening and closing, exclusive mode, an open all / close all action with its label and `aria-expanded`,
