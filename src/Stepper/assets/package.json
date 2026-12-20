@@ -2,7 +2,7 @@
     "name": "@motownict/ux-stepper",
     "description": "A themeable stepper that enhances a native number input with decrease and increase buttons, as a Stimulus controller for Symfony UX.",
     "license": "AGPL-3.0-or-later",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "keywords": [
         "symfony-ux"
     ],

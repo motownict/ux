@@ -4,14 +4,11 @@ Notable changes to `motownict/ux-sort`, newest first. Versions follow [Semantic 
 
 ## Contents
 
-- [0.3.0](#030)
+- [0.3.0 — 2026-12-20](#030--2026-12-20)
 
-## 0.3.0
+## 0.3.0 — 2026-12-20
 
-Not released yet.
-
-First release. The package was added to Motown ICT UX after 0.2.0, so its first version will be the repository's
-next one.
+First release. The package was added to Motown ICT UX after 0.2.0, so its first version is the repository's 0.3.0.
 
 - Stimulus controller `motownict--ux-sort--sort`, connected to a container of controls: sorts the children of a list
   by their `data-sort-<key>` attributes, numbers as numbers and text with the page language's collation, ascending or

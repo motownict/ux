@@ -4,12 +4,11 @@ Notable changes to `motownict/ux-scrollspy`, newest first. Versions follow [Sema
 
 ## Contents
 
-- [0.3.0](#030)
+- [0.3.0 — 2026-12-20](#030--2026-12-20)
 
-## 0.3.0
+## 0.3.0 — 2026-12-20
 
-Not released yet. First version: the package was added to Motown ICT UX after 0.2.0, so its first version will be the
-repository's 0.3.0.
+First release. The package was added to Motown ICT UX after 0.2.0, so its first version is the repository's 0.3.0.
 
 - Stimulus controller `motownict--ux-scrollspy--scrollspy`, connected to a `<nav>` of in-page links: the current
   section decided by IntersectionObserver (the last section past a line under the bar, the first before any, the last

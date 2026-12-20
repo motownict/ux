@@ -2,7 +2,7 @@
     "name": "@motownict/ux-scrollspy",
     "description": "A sticky section bar for long pages that marks the section in view, jumps to any section and folds into one line on a phone, as a Stimulus controller for Symfony UX.",
     "license": "AGPL-3.0-or-later",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "keywords": [
         "symfony-ux"
     ],

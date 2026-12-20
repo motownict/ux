@@ -2,7 +2,7 @@
     "name": "@motownict/ux-disclosure",
     "description": "Smooth opening and closing of native details elements, with an open all / close all control, as a Stimulus controller for Symfony UX.",
     "license": "AGPL-3.0-or-later",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "keywords": [
         "symfony-ux"
     ],

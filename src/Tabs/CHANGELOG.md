@@ -4,12 +4,11 @@ Notable changes to `motownict/ux-tabs`, newest first. Versions follow [Semantic 
 
 ## Contents
 
-- [0.3.0](#030)
+- [0.3.0 — 2026-12-20](#030--2026-12-20)
 
-## 0.3.0
+## 0.3.0 — 2026-12-20
 
-Not released yet. The package was added to Motown ICT UX after 0.2.0, so its first version will be the repository's
-0.3.0.
+First release. The package was added to Motown ICT UX after 0.2.0, so its first version is the repository's 0.3.0.
 
 - Stimulus controller `motownict--ux-tabs--tabs`, connected to a container of tabs and panels, after the WAI-ARIA
   Authoring Practices tabs pattern: roles, ids and links set by the controller, a roving tabindex, arrow keys that

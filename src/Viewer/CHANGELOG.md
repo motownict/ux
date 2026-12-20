@@ -4,7 +4,12 @@ Notable changes to `motownict/ux-viewer`, newest first. Versions follow [Semanti
 
 ## Contents
 
+- [0.3.0 — 2026-12-20](#030--2026-12-20)
 - [0.2.0 — 2026-12-20](#020--2026-12-20)
+
+## 0.3.0 — 2026-12-20
+
+No change to this package; released with the first versions of ux-scrollspy, ux-sort and ux-tabs.
 
 ## 0.2.0 — 2026-12-20
 
