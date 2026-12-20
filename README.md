@@ -21,6 +21,7 @@ Applications need no Node build step to use any of them.
 | Datepicker | `motownict/ux-datepicker` | [`src/Datepicker`](src/Datepicker/README.md) | A themeable date picker that enhances a native `<input type="date">` |
 | Disclosure | `motownict/ux-disclosure` | [`src/Disclosure`](src/Disclosure/README.md) | Smooth opening and closing of native `<details>`, with an open all / close all control |
 | Dropdown | `motownict/ux-dropdown` | [`src/Dropdown`](src/Dropdown/README.md) | A themeable dropdown that enhances a native `<select>` |
+| Sort | `motownict/ux-sort` | [`src/Sort`](src/Sort/README.md) | Client-side sorting of a list or grid already on the page, with pressed buttons or a select |
 | Stepper | `motownict/ux-stepper` | [`src/Stepper`](src/Stepper/README.md) | A themeable "− count +" control that enhances a native `<input type="number">` |
 | Viewer | `motownict/ux-viewer` | [`src/Viewer`](src/Viewer/README.md) | A themeable photo viewer that opens the images of a gallery full screen |
 

@@ -3,6 +3,7 @@
         "ux-datepicker": "src/Datepicker",
         "ux-disclosure": "src/Disclosure",
         "ux-dropdown": "src/Dropdown",
+        "ux-sort": "src/Sort",
         "ux-stepper": "src/Stepper",
         "ux-viewer": "src/Viewer"
     }

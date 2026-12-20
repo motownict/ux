@@ -1,0 +1,33 @@
+{
+    "name": "@motownict/ux-sort",
+    "description": "Client-side sorting of a list or grid already on the page, with toggle buttons or a select, as a Stimulus controller for Symfony UX.",
+    "license": "AGPL-3.0-or-later",
+    "version": "0.2.0",
+    "keywords": [
+        "symfony-ux"
+    ],
+    "type": "module",
+    "files": [
+        "dist"
+    ],
+    "main": "dist/controller.js",
+    "symfony": {
+        "controllers": {
+            "sort": {
+                "main": "dist/controller.js",
+                "webpackMode": "eager",
+                "fetch": "eager",
+                "enabled": true,
+                "autoimport": {
+                    "@motownict/ux-sort/dist/style.css": true
+                }
+            }
+        },
+        "importmap": {
+            "@hotwired/stimulus": "^3.0.0"
+        }
+    },
+    "peerDependencies": {
+        "@hotwired/stimulus": "^3.0.0"
+    }
+}
