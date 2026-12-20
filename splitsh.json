@@ -4,6 +4,7 @@
         "ux-disclosure": "src/Disclosure",
         "ux-dropdown": "src/Dropdown",
         "ux-stepper": "src/Stepper",
+        "ux-tabs": "src/Tabs",
         "ux-viewer": "src/Viewer"
     }
 }

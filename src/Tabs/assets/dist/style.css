@@ -1,0 +1,118 @@
+/*
+ * Hand-written stylesheet, loaded through the controller's "autoimport" in assets/package.json.
+ *
+ * It only reaches the roles the controller sets (tablist, tab, tabpanel), so before the controller connects, and
+ * without JavaScript, the labels stay plain headings above their panels. Each tab draws its own underline, which
+ * grows from the middle when the tab is selected; a vertical list draws it on the inline end. The shown panel fades
+ * in. Brand-neutral: a site themes it by setting these custom properties on :root or any ancestor.
+ *   --ux-fg --ux-dim --ux-accent --ux-line --ux-hover --ux-radius
+ */
+.ux-tabs {
+    --_fg: var(--ux-fg, #1a1a1a);
+    --_dim: var(--ux-dim, #6b6b6b);
+    --_accent: var(--ux-accent, #1a1a1a);
+    --_line: var(--ux-line, #c9c9c9);
+    --_hover: var(--ux-hover, #f3f3f3);
+    --_radius: var(--ux-radius, 8px);
+}
+
+/* The line is a shadow, not a border, so the scrolling box of a long list does not clip the underline over it. */
+.ux-tabs [role="tablist"] {
+    display: flex;
+    gap: 4px;
+    margin: 0 0 16px;
+    overflow-x: auto;
+    box-shadow: inset 0 -1px 0 var(--_line);
+    scrollbar-width: thin;
+}
+
+.ux-tabs [role="tablist"][aria-orientation="vertical"] {
+    flex-direction: column;
+    margin: 0;
+    overflow: visible;
+    box-shadow: none;
+    border-inline-end: 1px solid var(--_line);
+}
+
+.ux-tabs [role="tab"] {
+    position: relative;
+    flex: none;
+    margin: 0;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: var(--_radius) var(--_radius) 0 0;
+    background: none;
+    color: var(--_dim);
+    font: inherit;
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .2s, background-color .2s;
+}
+
+.ux-tabs [role="tablist"][aria-orientation="vertical"] > [role="tab"] {
+    border-radius: var(--_radius) 0 0 var(--_radius);
+}
+
+.ux-tabs [role="tab"]:hover {
+    background: var(--_hover);
+    color: var(--_fg);
+}
+
+.ux-tabs [role="tab"][aria-selected="true"] {
+    color: var(--_fg);
+}
+
+.ux-tabs [role="tab"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--_accent);
+    transform: scaleX(0);
+    transition: transform .25s cubic-bezier(.2, .7, .2, 1);
+}
+
+.ux-tabs [role="tablist"][aria-orientation="vertical"] > [role="tab"]::after {
+    inset: 0 auto;
+    inset-inline-end: -1px;
+    width: 2px;
+    height: auto;
+    transform: scaleY(0);
+}
+
+.ux-tabs [role="tab"][aria-selected="true"]::after {
+    transform: none;
+}
+
+.ux-tabs [role="tab"]:focus-visible {
+    outline: 2px solid var(--_accent);
+    outline-offset: -2px;
+}
+
+.ux-tabs [role="tabpanel"]:not([hidden]) {
+    animation: ux-tabs-in .25s ease-out;
+}
+
+.ux-tabs [role="tabpanel"]:focus-visible {
+    outline: 2px solid var(--_accent);
+    outline-offset: 2px;
+    border-radius: var(--_radius);
+}
+
+@keyframes ux-tabs-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ux-tabs [role="tab"],
+    .ux-tabs [role="tab"]::after {
+        transition: none;
+    }
+
+    .ux-tabs [role="tabpanel"]:not([hidden]) {
+        animation: none;
+    }
+}
