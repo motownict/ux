@@ -1,0 +1,12 @@
+{#
+    Without JavaScript this is a plain list of links to the sections, which wraps where it does not fit. The nav is
+    the controller element: stimulus_controller() derives "motownict--ux-scrollspy--scrollspy" from the package and
+    controller names. The controller adds the phone toggle itself.
+#}
+<nav{{ attributes.defaults(stimulus_controller('@motownict/ux-scrollspy/scrollspy', this.controllerValues).toArray()|merge({class: 'ux-scrollspy', 'aria-label': label ?? 'On this page'})) }}>
+    <ul class="ux-scrollspy__links" {{ stimulus_target('@motownict/ux-scrollspy/scrollspy', 'list') }}>
+        {%- for id, text in sections %}
+        <li><a class="ux-scrollspy__link" href="#{{ id }}">{{ text }}</a></li>
+        {%- endfor %}
+    </ul>
+</nav>
